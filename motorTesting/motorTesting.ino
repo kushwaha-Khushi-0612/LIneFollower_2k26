@@ -1,31 +1,39 @@
 // =====================================================
 // Arduino Mega 2560 + TB6612FNG
-// MOTOR TEST PROGRAM
+// FINAL MOTOR TEST PROGRAM
 // =====================================================
 
 // ---------------- LEFT MOTOR ----------------
+
 #define AIN1 28
 #define AIN2 29
 #define PWMA 9
 
 // ---------------- RIGHT MOTOR ----------------
+
 #define BIN1 31
 #define BIN2 32
 #define PWMB 10
 
 // ---------------- TB6612 STANDBY ----------------
+
 #define STBY 30
 
 // ---------------- LEFT ENCODER ----------------
+
 #define LEFT_C1 2
 #define LEFT_C2 3
 
 // ---------------- RIGHT ENCODER ----------------
+
 #define RIGHT_C1 18
 #define RIGHT_C2 19
 
 
-// Motor speed: 0-255
+// =====================================================
+// MOTOR SPEED
+// =====================================================
+
 int motorSpeed = 255;
 
 
@@ -35,7 +43,7 @@ int motorSpeed = 255;
 
 void setup() {
 
-  // Motor driver pins
+  // Motor pins
   pinMode(AIN1, OUTPUT);
   pinMode(AIN2, OUTPUT);
   pinMode(PWMA, OUTPUT);
@@ -54,10 +62,10 @@ void setup() {
   pinMode(RIGHT_C1, INPUT);
   pinMode(RIGHT_C2, INPUT);
 
-  // Enable motor driver
+  // Enable driver
   digitalWrite(STBY, HIGH);
 
-  // Stop motors initially
+  // Stop
   stopMotors();
 
   Serial.begin(115200);
@@ -78,9 +86,9 @@ void setup() {
 
 void loop() {
 
-  // ---------------------------------
-  // LEFT MOTOR FORWARD
-  // ---------------------------------
+  // ---------------------------------------------------
+  // LEFT FORWARD
+  // ---------------------------------------------------
 
   Serial.println("LEFT MOTOR -> FORWARD");
 
@@ -93,9 +101,9 @@ void loop() {
   delay(1000);
 
 
-  // ---------------------------------
-  // LEFT MOTOR REVERSE
-  // ---------------------------------
+  // ---------------------------------------------------
+  // LEFT REVERSE
+  // ---------------------------------------------------
 
   Serial.println("LEFT MOTOR -> REVERSE");
 
@@ -108,9 +116,9 @@ void loop() {
   delay(1000);
 
 
-  // ---------------------------------
-  // RIGHT MOTOR FORWARD
-  // ---------------------------------
+  // ---------------------------------------------------
+  // RIGHT FORWARD
+  // ---------------------------------------------------
 
   Serial.println("RIGHT MOTOR -> FORWARD");
 
@@ -123,9 +131,9 @@ void loop() {
   delay(1000);
 
 
-  // ---------------------------------
-  // RIGHT MOTOR REVERSE
-  // ---------------------------------
+  // ---------------------------------------------------
+  // RIGHT REVERSE
+  // ---------------------------------------------------
 
   Serial.println("RIGHT MOTOR -> REVERSE");
 
@@ -138,9 +146,9 @@ void loop() {
   delay(1000);
 
 
-  // ---------------------------------
-  // BOTH MOTORS FORWARD
-  // ---------------------------------
+  // ---------------------------------------------------
+  // BOTH FORWARD
+  // ---------------------------------------------------
 
   Serial.println("BOTH MOTORS -> FORWARD");
 
@@ -153,9 +161,9 @@ void loop() {
   delay(1000);
 
 
-  // ---------------------------------
-  // BOTH MOTORS REVERSE
-  // ---------------------------------
+  // ---------------------------------------------------
+  // BOTH REVERSE
+  // ---------------------------------------------------
 
   Serial.println("BOTH MOTORS -> REVERSE");
 
@@ -170,7 +178,7 @@ void loop() {
 
 
 // =====================================================
-// LEFT MOTOR FUNCTIONS
+// LEFT MOTOR
 // =====================================================
 
 void leftForward(int speed) {
@@ -192,7 +200,7 @@ void leftReverse(int speed) {
 
 
 // =====================================================
-// RIGHT MOTOR FUNCTIONS
+// RIGHT MOTOR
 // =====================================================
 
 void rightForward(int speed) {
