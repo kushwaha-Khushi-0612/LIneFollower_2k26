@@ -57,7 +57,7 @@ unsigned int numSensors = 16;
 int P, D, I, previousError, PIDvalue;
 double error;
 int lsp, rsp;
-int lfSpeed = 220;
+int lfSpeed = 255;
 int currentSpeed = 30;
 
 // The middle top and bottom sensors are ignored for normal line following
@@ -144,12 +144,13 @@ void loop() {
       digitalWrite(LED_PIN, HIGH);
     } else {            // Line lost -> SEARCH / SHARP TURN
       digitalWrite(LED_PIN, LOW);
-      if (error > 1000) {
-        motor1run(-100);
-        motor2run(255);
-      } else if (error < -1000) {
-        motor1run(255);
-        motor2run(-100);
+      // Sharp axis spin based on last known direction
+      if (previousError > 0) {
+        motor1run(-200);
+        motor2run(200);
+      } else {
+        motor1run(200);
+        motor2run(-200);
       }
     }
     elapsedTime = millis() - startMillis;
@@ -185,9 +186,9 @@ void linefollow() {
   rsp = currentSpeed + PIDvalue;
 
   if (lsp > 255) lsp = 255;
-  if (lsp < -100) lsp = -100;
+  if (lsp < -255) lsp = -255;
   if (rsp > 255) rsp = 255;
-  if (rsp < -100) rsp = -100;
+  if (rsp < -255) rsp = -255;
   
   motor1run(lsp);
   motor2run(rsp);
